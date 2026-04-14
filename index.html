@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <style>
+        #monBus {
+            display: flex;
+
+
+        }
+
+        .siege {
+            height: 150px;
+            width: 150px;
+            border: 2px solid black;
+            text-align: center;
+            background-color: lightgreen;
+        }
+
+        .reserve {
+            background-color: lightcoral;
+        }
+
+        .test {
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="monBus">
+        <div class="range1">
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 1</figcaption>
+                </figure>
+
+            </div>
+
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 2</figcaption>
+                </figure>
+
+            </div>
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége numéro 3</figcaption>
+                </figure>
+            </div>
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 4</figcaption>
+                </figure>
+
+
+
+
+            </div>
+        </div>
+        <div class="range2">
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 5</figcaption>
+                </figure>
+
+
+
+
+            </div>
+
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 6</figcaption>
+                </figure>
+
+
+
+
+            </div>
+
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 7</figcaption>
+                </figure>
+
+
+
+
+            </div>
+
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 8</figcaption>
+                </figure>
+
+
+
+
+            </div>
+        </div>
+        <div class="range3">
+
+
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 9</figcaption>
+                </figure>
+
+
+
+
+            </div>
+
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 10</figcaption>
+                </figure>
+
+
+
+
+            </div>
+
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 11</figcaption>
+                </figure>
+
+
+
+
+            </div>
+
+            <div class="siege">
+                <figure>
+                    <img src="seat-belt_6390692.png" alt="" width="50" height="50">
+                    <figcaption>Siége Numéro 12</figcaption>
+                </figure>
+
+
+
+
+            </div>
+        </div>
+
+
+    </div>
+
+    <div id="affichage">
+        <p>Nombre de sièges réservés : <span id="monCompteur">0</span> </p>
+        <p id="messageShow"></p>
+        <button hidden id="monBtn" type="button">Confirmer</button>
+        <p id="textConfirm"></p>
+        <p id="textDelete"></p>
+    </div>
+    <script>
+
+        var compteur = 0;
+        $(".siege").on("click", function () {
+
+            var siegeCliquer = $(this);
+            $("#monBtn").show();
+
+
+            $("#monBtn").off("click").on("click", function () {
+                $(siegeCliquer).addClass("reserve");
+                compteur = compteur + 1;
+                $("#monCompteur").text(compteur);
+
+
+                $("#monBtn").hide();
+
+            });
+
+
+
+
+            if ($(this).hasClass("reserve")) {
+                $(this).removeClass("reserve");
+                compteur = compteur - 1;
+                $("#monCompteur").text(compteur);
+                $("#monBtn").hide();
+
+
+
+            }
+
+
+            setTimeout(function () {
+                if ($(".reserve").length === 12) {
+                    $("#messageShow").animate({
+                        fontSize: "30px",
+                    }, 2000)
+                        .text("Le bus Bruxelles – Paris est complet. Merci de réserver le prochain bus pour Paris.").css("color", "green");
+                }
+            }, 1500);
+
+
+
+        });
+    </script>
+
+
+</body>
+
+
+
+
+</html>
